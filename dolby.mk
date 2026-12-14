@@ -105,7 +105,7 @@ PRODUCT_PACKAGES += \
 
 # LunarisDolby
 PRODUCT_PACKAGES += \
-    LunarisDolby
+    XiaomiDolby
 
 # Dolby Proprietary blobs
 PRODUCT_COPY_FILES += \
