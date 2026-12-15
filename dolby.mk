@@ -31,8 +31,7 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DOLBY_PATH)/sepolicy/vendor
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DOLBY_PATH)/dolby_framework_matrix.xml
 
 PRODUCT_PACKAGES += \
-    vendor.dolby.hardware.dms@2.0-service.xml \
-    vendor.dolby.media.c2.xml
+    vendor.dolby.hardware.dms@2.0-service.xml
     
 # Configs
 PRODUCT_COPY_FILES += \
@@ -129,15 +128,14 @@ PRODUCT_PACKAGES += \
     vendor.dolby.hardware.dms@2.0-service
 
 # Codec2 (Dolby)
-PRODUCT_COPY_FILES += \
-    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2@1.0-service.rc
-
+# The stock store is served over AIDL (IComponentStore/default1), since
+# Codec2Client lists only AIDL stores when media.c2.hal.selection=aidl.
 PRODUCT_PACKAGES += \
     libcodec2_soft_ac4dec \
     libcodec2_soft_ddpdec \
     libcodec2_store_dolby \
     libdeccfg \
-    vendor.dolby.media.c2@1.0-service
+    vendor.dolby.media.c2-service
 
 # Dolby & Xiaomi SoundFX Blobs
 PRODUCT_PACKAGES += \

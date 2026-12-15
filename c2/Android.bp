@@ -1,0 +1,40 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Serves the Dolby audio Codec2 store (libcodec2_store_dolby) over AIDL as
+// android.hardware.media.c2.IComponentStore/default1. The stock HIDL service is
+// not listed by Codec2Client when media.c2.hal.selection=aidl.
+cc_binary {
+    name: "vendor.dolby.media.c2-service",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+
+    defaults: [
+        "libcodec2-aidl-defaults",
+    ],
+
+    srcs: [
+        "service.cpp",
+    ],
+
+    header_libs: [
+        "libcodec2_internal",
+    ],
+
+    shared_libs: [
+        "libcodec2_store_dolby",
+        "liblog",
+    ],
+
+    init_rc: ["vendor.dolby.media.c2-service.rc"],
+    vintf_fragments: ["vendor.dolby.media.c2-service.xml"],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
